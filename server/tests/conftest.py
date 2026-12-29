@@ -3,7 +3,6 @@ import tempfile
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 os.environ["GEMINI_API_KEY"] = ""
-os.environ["SIGNUP_CODE"] = ""
 os.environ["SECURE_COOKIES"] = "false"
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "")
 

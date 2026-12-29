@@ -63,7 +63,7 @@ that is fast enough, and there is no vector database to run.
 2. Create a Postgres project on neon.com in the Singapore region. Copy the connection string with
    connection pooling switched off.
 3. On render.com choose New > Blueprint and pick the repository. It reads `render.yaml`.
-4. Fill in `GEMINI_API_KEY`, `DATABASE_URL` (the Neon string) and a `SIGNUP_CODE` of your choice.
+4. Fill in `GEMINI_API_KEY` and `DATABASE_URL` (the Neon string).
 
 To host elsewhere, change `region` in `render.yaml` before the first deploy and use the same region
 in Neon. Render's free plan sleeps after 15 minutes without traffic, so the next visit takes about a
@@ -75,4 +75,5 @@ minute. Its disk is wiped on restart, which is why the database lives elsewhere.
 - Run one server process. The locks that prevent double answers are in memory.
 - Gemini's free tier has a daily request limit per model. A five-question viva takes 10 to 15
   requests. When the main model runs out, `GEMINI_FALLBACK_MODEL` takes over.
+- Anyone with the link can create an account, and all accounts share one Gemini quota.
 - On Gemini's free tier, Google may use what you send to improve its products.

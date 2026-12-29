@@ -10,7 +10,5 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: SIGNUP_CODE
-        sync: false
       - key: SECURE_COOKIES
         value: "true"

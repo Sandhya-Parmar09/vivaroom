@@ -86,13 +86,10 @@ def health():
 class Credentials(BaseModel):
     name: str = Field(min_length=3, max_length=40)
     password: str = Field(min_length=8, max_length=200)
-    code: str = ""
 
 
 @app.post("/api/register")
 def register(body: Credentials, response: Response, db: Session = Depends(get_db)):
-    if settings.signup_code and body.code != settings.signup_code:
-        raise HTTPException(403, "That sign-up code is not right.")
     name = body.name.strip().lower()
     if not re.fullmatch(r"[a-z0-9._-]{3,40}", name):
         raise HTTPException(422, "Use letters, numbers, dots, dashes or underscores for the name.")

@@ -8,7 +8,7 @@ import pytest
 from fpdf import FPDF
 from google import genai
 
-from app import ask_notes, llm, main, viva
+from app import ask_notes, llm, viva
 from app.db import Chunk, SessionLocal, Topic, now
 from app.ingest import OVERLAP_WORDS, read_pages, split_page
 from app.search import Index
@@ -164,14 +164,12 @@ def test_other_people_cannot_see_your_work(client, document):
     assert reply_to(client, view, "hi").status_code == 404
 
 
-def test_login_and_signup_code(client, monkeypatch):
+def test_login(client):
     name = client.get("/api/me").json()["name"]
     client.post("/api/logout")
     assert client.get("/api/me").status_code == 401
     assert client.post("/api/login", json={"name": name, "password": "wrong password"}).status_code == 401
     assert client.post("/api/login", json={"name": name, "password": "long enough"}).status_code == 200
-    monkeypatch.setattr(main.settings, "signup_code", "secret")
-    assert client.post("/api/register", json={"name": "newname", "password": "long enough"}).status_code == 403
 
 
 def test_deleting_a_document_removes_its_vivas(client, document):

@@ -33,7 +33,6 @@ export default function SignIn({ onDone, problem }) {
           <input name="password" type="password" required minLength={8}
             autoComplete={isNew ? 'new-password' : 'current-password'} />
         </label>
-        {isNew && <label>Sign-up code, if you were given one<input name="code" autoComplete="off" /></label>}
         {error && <p className="error" role="alert">{error}</p>}
         <button disabled={busy}>{isNew ? 'Create account' : 'Sign in'}</button>
         <button type="button" className="link" onClick={() => setIsNew(!isNew)}>

@@ -20,8 +20,6 @@ class Settings(BaseSettings):
     database_url: str = ""
     data_dir: Path = ROOT / "data"
 
-    # If set, new accounts need this code. Stops strangers spending your quota.
-    signup_code: str = ""
     # Set to true behind https.
     secure_cookies: bool = False
 
