@@ -4,6 +4,10 @@ Practise an oral exam on your own material. Upload lecture notes, a thesis chapt
 report. VivaRoom works out the topics, asks questions on them, marks your answers against the
 source pages, and brings weak topics back for revision.
 
+Try it at <https://vivaroom.onrender.com>. The first visit can take a minute while the server wakes up.
+
+Built with FastAPI, LangGraph, Gemini, Postgres and React.
+
 - Three examiners: a patient supervisor, a formal external, and a sceptic who presses harder
 - Questions get harder or easier with your marks, and half-right answers get a follow-up
 - Every mark links to the page it was judged against
